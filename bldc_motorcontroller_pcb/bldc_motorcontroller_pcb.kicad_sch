@@ -5,6 +5,145 @@
 	(uuid "eb26acdb-e7b1-4014-a362-9963752fd9f8")
 	(paper "A2")
 	(lib_symbols
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -7904,6 +8043,12 @@
 		(uuid "440f4320-26f5-4119-a032-846651416602")
 	)
 	(junction
+		(at 289.56 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "457bea8a-cdc9-4336-adbd-6b1481d6ac1a")
+	)
+	(junction
 		(at 130.81 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7964,6 +8109,12 @@
 		(uuid "81ddfbdc-3b70-4cf8-a8ca-61a868d79f1e")
 	)
 	(junction
+		(at 302.26 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8a65c022-1e4a-4f10-ad3f-d35953f7f2b8")
+	)
+	(junction
 		(at 130.81 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7976,10 +8127,22 @@
 		(uuid "92a39fb1-b0c0-4434-a68a-67284b2e5304")
 	)
 	(junction
+		(at 302.26 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d2fc85a-0b10-4e6b-9abe-44e2db1d25c1")
+	)
+	(junction
 		(at 69.85 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9e3c4219-5460-4b18-904f-680a0515ec3d")
+	)
+	(junction
+		(at 295.91 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9e47aaa7-59b8-4641-9d89-a9a023b7d85e")
 	)
 	(junction
 		(at 130.81 60.96)
@@ -7994,6 +8157,12 @@
 		(uuid "a87e2d39-1055-4d14-afc0-09e99b3f0ac9")
 	)
 	(junction
+		(at 289.56 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab8e9e5d-f514-4f0a-9dcb-185da97d7b37")
+	)
+	(junction
 		(at 270.51 184.15)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8004,6 +8173,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ad141789-e4e1-405a-a857-1c07229605a8")
+	)
+	(junction
+		(at 295.91 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aead0a97-224a-4125-981c-c7161ec0554e")
 	)
 	(junction
 		(at 295.91 130.81)
@@ -8329,6 +8504,16 @@
 	)
 	(wire
 		(pts
+			(xy 289.56 91.44) (xy 289.56 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d7ff28e-3284-48e0-9737-c79fe19dc97f")
+	)
+	(wire
+		(pts
 			(xy 256.54 135.89) (xy 265.43 135.89)
 		)
 		(stroke
@@ -8406,6 +8591,16 @@
 			(type default)
 		)
 		(uuid "4f6612e4-3bb5-4222-8151-92541afcbebc")
+	)
+	(wire
+		(pts
+			(xy 289.56 99.06) (xy 289.56 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50c6019c-10b8-4724-b4b9-9e59fb3a0783")
 	)
 	(wire
 		(pts
@@ -8739,6 +8934,16 @@
 	)
 	(wire
 		(pts
+			(xy 295.91 115.57) (xy 295.91 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87298946-c141-407b-91d9-3b9501765aa6")
+	)
+	(wire
+		(pts
 			(xy 153.67 135.89) (xy 153.67 60.96)
 		)
 		(stroke
@@ -8756,6 +8961,26 @@
 			(type default)
 		)
 		(uuid "8fbb6066-502c-42c7-928b-9a7791ae14a3")
+	)
+	(wire
+		(pts
+			(xy 302.26 135.89) (xy 302.26 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92cd5eb3-5289-43ef-8db9-c4fefd80726a")
+	)
+	(wire
+		(pts
+			(xy 289.56 88.9) (xy 289.56 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92e9e6c6-14e2-4b57-ab61-c8da76a17884")
 	)
 	(wire
 		(pts
@@ -8846,6 +9071,26 @@
 			(type default)
 		)
 		(uuid "a2fb88f7-c0d2-4eb0-bf86-97049e02db13")
+	)
+	(wire
+		(pts
+			(xy 295.91 114.3) (xy 295.91 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3841f7c-d2b2-4f62-b25d-9d7d38d50639")
+	)
+	(wire
+		(pts
+			(xy 302.26 134.62) (xy 302.26 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a409f627-8973-426d-8394-2bb7e9d1fbc9")
 	)
 	(wire
 		(pts
@@ -9864,6 +10109,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 293.37 99.06 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d04c54f-68ad-4fae-b776-6607177842bf")
+		(property "Reference" "C9"
+			(at 297.434 94.234 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.01uF X7R 0402 cer cap 50V"
+			(at 310.896 96.774 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 297.18 98.0948 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 293.37 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 293.37 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "b74bb4cd-880b-49df-bebc-93e6352ba231")
+		)
+		(pin "1"
+			(uuid "426fd247-685e-4864-b786-95ba14fb9233")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 187.96 173.99 270)
 		(unit 1)
@@ -9932,7 +10244,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 302.26 140.97 0)
+		(at 302.26 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9940,7 +10252,7 @@
 		(dnp no)
 		(uuid "107202c2-644f-46e5-af5a-d70ee344b739")
 		(property "Reference" "#PWR021"
-			(at 302.26 144.78 0)
+			(at 302.26 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9949,7 +10261,7 @@
 			)
 		)
 		(property "Value" "VM"
-			(at 302.26 135.89 0)
+			(at 302.26 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9957,7 +10269,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 302.26 140.97 0)
+			(at 302.26 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9966,7 +10278,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 302.26 140.97 0)
+			(at 302.26 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9975,7 +10287,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 302.26 140.97 0)
+			(at 302.26 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10127,7 +10439,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 295.91 120.65 0)
+		(at 295.91 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10135,7 +10447,7 @@
 		(dnp no)
 		(uuid "1914163d-bc75-463c-94c7-066f09f356f8")
 		(property "Reference" "#PWR019"
-			(at 295.91 124.46 0)
+			(at 295.91 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10144,7 +10456,7 @@
 			)
 		)
 		(property "Value" "VM"
-			(at 295.91 115.57 0)
+			(at 295.91 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10152,7 +10464,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 295.91 120.65 0)
+			(at 295.91 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10161,7 +10473,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 295.91 120.65 0)
+			(at 295.91 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10170,7 +10482,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 295.91 120.65 0)
+			(at 295.91 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10192,7 +10504,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 289.56 100.33 0)
+		(at 289.56 88.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10200,7 +10512,7 @@
 		(dnp no)
 		(uuid "194d8802-e3b8-4438-9e09-ee9a2bb96556")
 		(property "Reference" "#PWR018"
-			(at 289.56 104.14 0)
+			(at 289.56 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10209,7 +10521,7 @@
 			)
 		)
 		(property "Value" "VM"
-			(at 289.56 95.25 0)
+			(at 289.56 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10217,7 +10529,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 289.56 100.33 0)
+			(at 289.56 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10226,7 +10538,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 100.33 0)
+			(at 289.56 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10235,7 +10547,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 289.56 100.33 0)
+			(at 289.56 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10663,6 +10975,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 299.72 120.65 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "23497ff2-d866-456f-8d24-916ab74d4566")
+		(property "Reference" "C11"
+			(at 307.594 119.888 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.01uF X7R 0402 cer cap 50V"
+			(at 320.548 122.682 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 303.53 119.6848 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 299.72 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 299.72 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "839b37e6-4aa5-449f-a243-87f0daa40d2a")
+		)
+		(pin "1"
+			(uuid "bae66ac9-bb92-4627-a572-4999a6107885")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 118.11 50.8 90)
 		(unit 1)
@@ -10856,6 +11235,75 @@
 			(project "bldc_motorcontroller_pcb"
 				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
 					(reference "#PWR040")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 299.72 115.57 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "284a3b15-7ed2-46a4-924b-955289f53eab")
+		(property "Reference" "C10"
+			(at 305.308 116.332 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF X7R 0805 cer cap 50V"
+			(at 305.308 113.7921 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 295.91 116.5352 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 299.72 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 299.72 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "69353f50-a046-463b-b8f0-c07820afa8c7")
+		)
+		(pin "1"
+			(uuid "84a777ef-3290-4b3a-b89f-d19a3c0873e7")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -11481,6 +11929,75 @@
 			(project ""
 				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
 					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 293.37 91.44 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f34024a-acec-441b-bc39-20696f37ac50")
+		(property "Reference" "C6"
+			(at 295.91 89.6619 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF X7R 0805 cer cap 50V"
+			(at 295.91 87.122 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 289.56 92.4052 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 293.37 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 293.37 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "34bde532-c879-469a-b471-d6781a7ee298")
+		)
+		(pin "1"
+			(uuid "7bd8641a-9825-4a0d-a42a-c93080967b85")
+		)
+		(instances
+			(project ""
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -13988,6 +14505,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 306.07 135.89 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b1fcc80c-68e8-468b-a6c7-1007f94e4cfb")
+		(property "Reference" "C12"
+			(at 311.658 136.3979 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1uF X7R 0805 cer cap 50V"
+			(at 311.658 133.858 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 309.88 134.9248 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 306.07 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 306.07 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "0991bcd5-466c-4614-89f5-5ee7f0c69339")
+		)
+		(pin "1"
+			(uuid "400d3f46-ccf7-46d6-8485-8afc5044a7c1")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "library:50YXJ47M6.3X11")
 		(at 220.98 36.83 90)
 		(unit 1)
@@ -15076,6 +15662,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 306.07 140.97 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f248202a-d681-4eb8-a7cf-7e0bd4b7ed2a")
+		(property "Reference" "C13"
+			(at 311.912 139.7 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.01uF X7R 0402 cer cap 50V"
+			(at 311.912 142.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 309.88 140.0048 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 306.07 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 306.07 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "d8a4d3e5-e529-40a8-8964-c5b61cc9a0dd")
+		)
+		(pin "1"
+			(uuid "68132543-2768-45a0-a821-e2f3b96ef8ab")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 144.78 33.02 270)
 		(unit 1)
@@ -15307,7 +15962,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 191.77 165.608 90)
 			(effects
 				(font
