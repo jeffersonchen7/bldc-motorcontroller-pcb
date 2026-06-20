@@ -1,4 +1,4 @@
-26671997198492187
+26675560457623598
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -61677,6 +61677,13 @@ DRV8323RSRGZT
 98
 49
 Footprints
+RShunt_1206_3216Metric
+Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator
+resistor
+0
+4
+4
+Footprints
 RTA0040B
 
 DRV8323HRTAT 
@@ -73632,6 +73639,13 @@ net tie
 0
 4
 4
+NetTie
+Untitled
+
+
+0
+0
+0
 OptoDevice
 ADNS-9800
 Laser Gaming Sensor ADNS-9800
