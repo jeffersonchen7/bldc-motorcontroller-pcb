@@ -8222,6 +8222,12 @@
 		(uuid "3cc4092a-c9ba-44e0-8c62-82b96a403dcf")
 	)
 	(junction
+		(at 260.35 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3d8a8c89-fe4b-484f-b617-233d7a501e34")
+	)
+	(junction
 		(at 266.7 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8396,6 +8402,12 @@
 		(uuid "d63f73b9-36fd-4b83-ad41-d22c70bda4fa")
 	)
 	(junction
+		(at 271.78 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dc68f371-6930-451e-a457-468b6009b905")
+	)
+	(junction
 		(at 49.53 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8470,6 +8482,16 @@
 			(type default)
 		)
 		(uuid "0266c358-0911-4587-b69d-82dc704f3932")
+	)
+	(wire
+		(pts
+			(xy 271.78 62.23) (xy 294.64 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02b6b3d7-e1cd-492a-bbe4-4f2175af71e9")
 	)
 	(wire
 		(pts
@@ -8643,7 +8665,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 62.23) (xy 294.64 62.23)
+			(xy 256.54 62.23) (xy 260.35 62.23)
 		)
 		(stroke
 			(width 0)
@@ -9640,6 +9662,16 @@
 			(type default)
 		)
 		(uuid "c0d34ffd-5629-45ea-aefe-269a673b7ec5")
+	)
+	(wire
+		(pts
+			(xy 260.35 62.23) (xy 271.78 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2c52133-03cd-4d19-85b9-632880c17dd6")
 	)
 	(wire
 		(pts
@@ -11373,6 +11405,77 @@
 		)
 	)
 	(symbol
+		(lib_id "library:50YXJ47M6.3X11")
+		(at 271.78 62.23 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1a601810-7d80-4cf1-8b42-12d856793197")
+		(property "Reference" "C14"
+			(at 275.59 57.1499 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "47uF"
+			(at 275.59 59.6899 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 271.78 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "50YXJ47M6.3X11"
+			(at 271.78 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 271.78 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6576645a-d34a-4dc0-8b73-dd14c0cc33b1")
+		)
+		(pin "2"
+			(uuid "f32e8480-a3dd-4e2e-9dab-4745849b811e")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "library:C1206C473K5RECAUTO")
 		(at 199.39 113.03 270)
 		(unit 1)
@@ -11844,6 +11947,72 @@
 			(project "bldc_motorcontroller_pcb"
 				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 260.35 54.61 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2c31086f-158d-462d-b14a-a81b517aed17")
+		(property "Reference" "#PWR056"
+			(at 260.35 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 260.35 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 260.35 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 260.35 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f6172936-85bf-47e7-bc87-253d4bd1763c")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -13279,6 +13448,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 271.78 54.61 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "50078cca-7fa8-43d9-94a1-c87236eb40c7")
+		(property "Reference" "#PWR055"
+			(at 271.78 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 271.78 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "dc09f29f-3f66-4898-91d6-f3e92e0fe094")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "library:282845-3")
 		(at 340.36 153.67 0)
 		(unit 1)
@@ -13306,7 +13541,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13703HBWC_1x03_P7.50mm_Horizontal"
 			(at 340.36 153.67 0)
 			(effects
 				(font
@@ -15602,6 +15837,77 @@
 			(project "bldc_motorcontroller_pcb"
 				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
 					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "library:50YXJ47M6.3X11")
+		(at 260.35 62.23 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c850b45d-bd95-48d5-a5cb-200f5611ded8")
+		(property "Reference" "C15"
+			(at 264.16 57.1499 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "47uF"
+			(at 264.16 59.6899 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 260.35 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "50YXJ47M6.3X11"
+			(at 260.35 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 260.35 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0ed76513-5b7f-480f-a796-1353877efcf2")
+		)
+		(pin "2"
+			(uuid "04192f90-8d56-441d-a879-25f4d06013b3")
+		)
+		(instances
+			(project "bldc_motorcontroller_pcb"
+				(path "/eb26acdb-e7b1-4014-a362-9963752fd9f8"
+					(reference "C15")
 					(unit 1)
 				)
 			)
