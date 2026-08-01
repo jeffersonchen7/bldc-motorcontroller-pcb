@@ -1,4 +1,4 @@
-26656024288807575
+26663166106149596
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -61572,6 +61572,20 @@ APP_ASMPR45-1X2-RK
 1
 1
 Footprints
+ESP32-S3-WROOM-1
+ESP32-S3-WROOM-1 is a powerful, generic Wi-Fi + Bluetooth LE MCU modules that have Dual core CPU , a rich set of peripherals, provides acceleration for neural network computing and signal processing workloads. They are an ideal choice for a wide variety of application scenarios related to AI + Internet of Things (AIoT), such as wake word detection and speech commands recognition , face detection and recognition, smart home, smart appliance, smart control panel, smart speaker etc.
+esp32-s3
+0
+51
+41
+Footprints
+ESP32-S3-WROOM-1U
+ESP32-S3-WROOM-1 is a powerful, generic Wi-Fi + Bluetooth LE MCU modules that have Dual core CPU , a rich set of peripherals, provides acceleration for neural network computing and signal processing workloads. They are an ideal choice for a wide variety of application scenarios related to AI + Internet of Things (AIoT), such as wake word detection and speech commands recognition , face detection and recognition, smart home, smart appliance, smart control panel, smart speaker etc.
+esp32-s3
+0
+49
+41
+Footprints
 IND_BOURNS_SRR1240
 
 SRR1240-221K 
@@ -61606,6 +61620,20 @@ resistor
 0
 4
 4
+Footprints
+SOT_RG1_DIO
+
+AP2112K-3.3TRG1 
+0
+5
+5
+Footprints
+USB4105_GCT
+
+USB4105-GF-A 
+0
+12
+12
 Footprints
 canada
 
