@@ -19,7 +19,7 @@
         "dimensions": {
           "arrow_length": 1270000,
           "extension_offset": 500000,
-          "keep_text_aligned": true,
+          "keep_text_aligned": false,
           "suppress_zeroes": true,
           "text_position": 0,
           "units_format": 0
@@ -38,8 +38,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 0.95,
-          "width": 0.9
+          "height": 2.2,
+          "width": 2.4
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,

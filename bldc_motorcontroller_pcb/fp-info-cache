@@ -1,4 +1,4 @@
-26663166106149596
+26668523913123062
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -61565,12 +61565,19 @@ emi filter
 5
 5
 Footprints
-APP_ASMPR45-1X2-RK
+APP_ASMPR45-1X3-RK_1
 
 
 0
-1
-1
+3
+3
+Footprints
+D8
+
+SN65HVD230MDREP 
+0
+8
+8
 Footprints
 ESP32-S3-WROOM-1
 ESP32-S3-WROOM-1 is a powerful, generic Wi-Fi + Bluetooth LE MCU modules that have Dual core CPU , a rich set of peripherals, provides acceleration for neural network computing and signal processing workloads. They are an ideal choice for a wide variety of application scenarios related to AI + Internet of Things (AIoT), such as wake word detection and speech commands recognition , face detection and recognition, smart home, smart appliance, smart control panel, smart speaker etc.
@@ -61599,6 +61606,13 @@ IND_CLF7045NIT-221M-D
 0
 2
 2
+Footprints
+MODULE_NUCLEO-G431KB
+
+
+0
+34
+34
 Footprints
 PowerPAK_SO-8_Single
 PowerPAK SO-8 Single (https://www.vishay.com/docs/71655/powerpak.pdf, https://www.vishay.com/docs/72599/72599.pdf)
@@ -61655,6 +61669,13 @@ dragon2
 0
 0
 0
+Footprints
+original_anderson2pin
+
+
+0
+5
+5
 Footprints
 skule
 
