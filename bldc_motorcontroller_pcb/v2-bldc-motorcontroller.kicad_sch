@@ -8327,7 +8327,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
+		(property "Footprint" "Diode_SMD:D_SOD-123"
 			(at 311.15 168.275 0)
 			(effects
 				(font
