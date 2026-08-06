@@ -12205,7 +12205,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "8.87k"
+		(property "Value" "10k"
 			(at 354.33 172.7199 0)
 			(effects
 				(font
