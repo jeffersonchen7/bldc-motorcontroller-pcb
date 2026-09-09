@@ -20,11 +20,12 @@ The hardware on `main` corresponds to the [`V3.5`](https://github.com/jeffersonc
 | Interfaces | Motor phases, DC input, Hall sensors, three-pin throttle, and an auxiliary two-pin connector |
 | Power conversion | DRV8353RS buck stage configured to generate 5 V for the Nucleo |
 | Control approach | 3x PWM used for trapezoidal-commutation bring-up; hardware selected to support future field-oriented control (FOC) development |
+| Highest documented V2 test | Successfully ran at 44 V and up to 60% duty cycle after the SPA/SNA hardware fix; testing was capped at that operating point |
 
 The current board keeps the high-current commutation paths compact, uses copper pours for power distribution, places local ceramic and bulk capacitance near the switching stage, and separates noisy power switching from sensing and digital control as much as the layout allows. The latest layout also completes all three phase-current measurement paths and further shortens the gate and power loops.
 
 > [!IMPORTANT]
-> The 80 V and 20 A figures are design targets, not a certification or a claim of completed qualification. V1.3 has documented 24 V motor testing; the high-voltage/current V2-derived hardware should be treated as an experimental prototype until thermal, transient, fault, and full-load testing are documented. Work on high-energy motor drives requires suitable fusing, current limiting, isolation, pre-charge, an emergency disconnect, and appropriate test equipment.
+> The 80 V and 20 A figures are design targets, not a certification or a claim of completed qualification. V1.3 has documented 24 V motor testing, and the repaired V2 prototype was successfully tested at 44 V and up to 60% duty cycle. The V2-derived hardware should still be treated as an experimental prototype until operation across the full target envelope, thermal performance, transients, fault handling, and full-load behavior are documented. Work on high-energy motor drives requires suitable fusing, current limiting, isolation, pre-charge, an emergency disconnect, and appropriate test equipment.
 
 ## Why this project exists
 
@@ -115,6 +116,8 @@ Initial firmware again used 3x PWM and trapezoidal commutation. This kept the fi
 
 V2 also contained the most painful design error in the project. Because phase-A current was not initially going to be sampled, I left the DRV8353RS SPA and SNA current-sense inputs unconnected. They should have been tied to a defined potential—ground in that configuration—instead of floating. The omission complicated bring-up and required a soldered jumper wire to recover the prototype.
 
+After adding the jumper and correcting the hardware issue, I successfully ran the V2 controller at 44 V and up to 60% duty cycle using the STM32 trapezoidal-commutation firmware. The test voltage and duty cycle were capped at those values, so this demonstrated that the repaired controller, gate drive, power stage, sensing interfaces, and firmware could operate together, but it was not a validation of the full 80 V / 20 A design envelope.
+
 That mistake reinforced several review habits:
 
 - unused analog and protection pins still need an explicit, datasheet-compliant state;
@@ -143,7 +146,7 @@ The hardware and firmware were intentionally brought up in stages:
 5. Characterize switching waveforms, temperatures, bus ripple, and faults across load.
 6. Move toward synchronized current sampling and closed-loop FOC once the power stage is trustworthy.
 
-The V1.3/Pico firmware demonstrated trapezoidal commutation on the small motor. The STM32 firmware uses CubeMX for pin/peripheral configuration and CubeIDE for development. The repository is presently hardware-focused; production-ready FOC firmware is not included here.
+The V1.3/Pico firmware demonstrated trapezoidal commutation on the small motor. The same staged approach was then used for successful STM32/V2 bring-up after the hardware repair. The STM32 firmware uses CubeMX for pin/peripheral configuration and CubeIDE for development. The repository is presently hardware-focused; production-ready FOC firmware is not included here.
 
 ## Repository guide
 
@@ -166,5 +169,5 @@ The branches are intentionally retained as design-history snapshots. To understa
 
 ## Project status
 
-This repository documents an active engineering project and its learning history. V1.3 is a manufactured, successfully tested 24 V controller. V2 and its later refinements establish the higher-voltage hardware platform, but the 80 V / 20 A operating envelope, complete protection behavior, thermal performance, and FOC operation still require documented validation before the design can be considered mature.
+This repository documents an active engineering project and its learning history. V1.3 is a manufactured, successfully tested 24 V controller. After its SPA/SNA jumper repair, V2 was successfully tested at 44 V and up to 60% duty cycle. V2 and its later refinements establish the higher-voltage hardware platform, but the full 80 V / 20 A operating envelope, complete protection behavior, thermal performance, and FOC operation still require documented validation before the design can be considered mature.
 
