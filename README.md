@@ -4,7 +4,7 @@ A custom three-phase brushless DC motor controller developed through several PCB
 
 ## Current version: V3.5
 
-The `main` branch currently matches [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5). It is the latest refinement of the V2 architecture: a compact six-MOSFET inverter controlled by an STM32G431 Nucleo and a SPI-configurable DRV8353RS gate driver.
+The hardware on `main` corresponds to the [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) revision. It is the latest refinement of the V2 architecture: a compact six-MOSFET inverter controlled by an STM32G431 Nucleo and a SPI-configurable DRV8353RS gate driver.
 
 | Area | Current implementation |
 | --- | --- |
@@ -128,7 +128,7 @@ That mistake reinforced several review habits:
 
 ### V3.5 — current repository state
 
-[`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) is identical to `main`. It tightens the gate-drive and high-current power architecture again, includes the CAN transceiver and vehicle-facing connectors, restores a complete third low-side shunt/current-sense path, and adds current manufacturing outputs such as the BOM, placement data, and fabrication package.
+[`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) is the hardware revision carried by `main` (aside from later documentation-only commits). It tightens the gate-drive and high-current power architecture again, includes the CAN transceiver and vehicle-facing connectors, restores a complete third low-side shunt/current-sense path, and adds current manufacturing outputs such as the BOM, placement data, and fabrication package.
 
 The progression from V1.21 to V3.5 is therefore as much about layout discipline and bring-up discipline as it is about component upgrades: shorter loops, more local energy storage, more deliberate grounding, better sensing, configurable protection, a motor-control MCU, and clearer interfaces to the rest of the vehicle.
 
