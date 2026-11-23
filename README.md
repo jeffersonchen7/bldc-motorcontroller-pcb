@@ -30,12 +30,12 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 
 ## What I worked on
 
-- **Power-stage layout.** Kept the high-current switching loops and gate-drive loops small, used copper pours instead of narrow traces, and placed ceramic and bulk capacitance right at the half-bridges so fast switching currents stay local. This is what keeps ringing, voltage overshoot and EMI under control.
-- **Component selection.** Chose MOSFETs by balancing on-resistance, gate charge and switching loss rather than just voltage and current ratings. Sized the shunts, amplifier gain, bulk-capacitor ripple rating and protection thresholds for the real operating point.
-- **Mixed-signal partitioning.** Kept noisy power switching physically separated from the current-sense, ADC and logic circuitry, and routed current-sense lines as Kelvin pairs.
-- **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds over SPI, and used the driver's fault reporting during bring-up.
-- **Bring-up and test.** Powered each board up in stages: rails and faults first, then phase switching with no motor, then low-voltage motor runs, then full voltage with current limiting.
-- **Firmware.** Wrote Hall-sensor six-step commutation, first for a Raspberry Pi Pico, then for the STM32G431. I chose the STM32 for its motor-control timers and fast ADCs, which leave room for field-oriented control (FOC) later.
+- **Power-stage layout.** Arguably the most important part of the board, and where most things can go wrong. Everything here is about how you lay out the MOSFETS, decoupling capacitors, and route the gate traces to reduce EMI. For V4 I mostly followed the data sheet layout.  
+- **Component selection.** I chose MOSFETs by prioritizing 1) on-resistance and 2) gate charge beyond the voltage and current ratings. A lower RDS_on can reduce the thermal demands of the board while a smaller date charge can help lower the switching noise produced by turning the MOSFETS on and off.
+- **Mixed-signal partitioning.** I deliberately kept the noisy power switching physically separated from the current-sense, ADC and logic circuitry, and routed current-sense lines as Kelvin pairs.
+- **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds over SPI, among other variables.
+- **Bring-up and test.** Powered each board up in stages: multimeter checks after soldering, then phase switching with no motor, then unloaded motor runs, then finally testing with a fully loaded car.
+- **Firmware.** Wrote Hall-sensor six-step commutation, first for a Raspberry Pi Pico, then for the STM32G431. I chose the STM32 for its motor-control timers and fast ADCs, which leave capabilities for field-oriented control (FOC) later.
 
 ## Design history
 
@@ -53,9 +53,9 @@ Each revision fixed what the previous one taught me. The older branches are kept
 
 ### Mistakes along the way
 
-**V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize unused inputs had to be tied to GND rather than left floating. The DRV threw a fault and the board would never run. I fixed it by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
+**V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize that unused inputs had to be tied to GND instead of being left floating. The DRV threw a fault and the board would never run. I fixed it by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
 
-**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it failed instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane, forcing the high-current return to detour around them. In V4 I fixed this with a 4-layer design that fully separates the power and signal routing from a solid ground plane.
+**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side mosfets to detour around them. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
 
 ## Repository guide
 
@@ -70,8 +70,7 @@ V4 design files are in [`bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/):
 ## Next steps
 
 - Field-oriented control (FOC) with synchronized current sampling on the STM32G431
-- Thermal and switching-waveform characterization across the full load range
-- Fault handling and protection testing under real vehicle conditions
+- Integrating this PCB with my custom STM32G431 development board to replace the Nucleo>
 
 > [!NOTE]
 > This is an active student engineering project, not a certified product.
