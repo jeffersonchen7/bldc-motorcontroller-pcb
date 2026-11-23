@@ -1,9 +1,0 @@
-{"call_id":"2849d05400000000","ts":1789763842675,"tool":"load_toolset","dur_ms":1,"status":"ok","args_bytes":130,"result_bytes":26922}
-{"call_id":"3556617c00000001","ts":1789763880894,"tool":"set_board_size","toolset":"pcb_board","dur_ms":16,"status":"error","error_kind":"handler_error","args_bytes":151,"result_bytes":223}
-{"call_id":"26a3bd2800000002","ts":1789763895648,"tool":"open_project","toolset":"project","dur_ms":0,"status":"ok","args_bytes":98,"result_bytes":562}
-{"call_id":"26aef69800000003","ts":1789763895649,"tool":"get_board_info","toolset":"pcb_board","dur_ms":0,"status":"ok","args_bytes":99,"result_bytes":250}
-{"call_id":"2bcc58f000000004","ts":1789763918734,"tool":"open_project","toolset":"project","dur_ms":0,"status":"ok","args_bytes":98,"result_bytes":562}
-{"call_id":"0a85775800000005","ts":1789764016176,"tool":"get_effective_config","toolset":"config","dur_ms":0,"status":"ok","args_bytes":2,"result_bytes":772}
-{"call_id":"0a9d206000000006","ts":1789764016178,"tool":"get_installation_info","dur_ms":178,"status":"ok","args_bytes":2,"result_bytes":1638}
-{"call_id":"33d318f400000000","ts":1789764046869,"tool":"load_toolset","dur_ms":1,"status":"ok","args_bytes":130,"result_bytes":26922}
-{"call_id":"33f42a9400000001","ts":1789764046871,"tool":"open_project","toolset":"project","dur_ms":2,"status":"ok","args_bytes":98,"result_bytes":561}

@@ -4,6 +4,8 @@ A custom brushless DC motor controller I designed for the University of Toronto 
 
 I designed each revision, from a first 24 V learning board to the current vehicle controller: schematic, component selection, PCB layout, assembly, bring-up and firmware.
 
+![V4 controller board, KiCad render](docs/board-top.png)
+
 ## Results
 
 | Test | Result |
@@ -55,12 +57,12 @@ On V2, I left the DRV8353's phase-A current-sense inputs (SPA/SNA) unconnected b
 
 ## Repository guide
 
-V4 design files are in [`bldc_motorcontroller_pcb/bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/bldc_motorcontroller_pcb/):
+V4 design files are in [`bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/):
 
-- [`v2-bldc-motorcontroller.kicad_sch`](bldc_motorcontroller_pcb/bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_sch): schematic
-- [`v2-bldc-motorcontroller.kicad_pcb`](bldc_motorcontroller_pcb/bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_pcb): PCB layout
-- [`production/`](bldc_motorcontroller_pcb/bldc_motorcontroller_pcb/production/): BOM, placement and fabrication files
-- [`Footprints.pretty/`](bldc_motorcontroller_pcb/bldc_motorcontroller_pcb/Footprints.pretty/): custom footprints
+- [`v2-bldc-motorcontroller.kicad_sch`](bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_sch): schematic
+- [`v2-bldc-motorcontroller.kicad_pcb`](bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_pcb): PCB layout
+- [`production/`](bldc_motorcontroller_pcb/production/): BOM, placement and fabrication files
+- [`Footprints.pretty/`](bldc_motorcontroller_pcb/Footprints.pretty/) and [`Symbols.kicad_sym`](bldc_motorcontroller_pcb/Symbols.kicad_sym): custom footprints and symbols
 - [Design notebook](https://docs.google.com/document/d/1nN1GXC4I0UlmdQaXO3BpfnlIXtnJEsqQJ77vZ0VsqJ0): component research and trade-offs for the early revisions
 
 ## Next steps
