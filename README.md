@@ -2,7 +2,7 @@
 
 A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill.
 
-I designed each revision, starting from a first 24 V learning board to the current vehicle controller. With the schematic, component selection, PCB layout, assembly, bring-up and firmware.
+Over the course of 5 months, I started from a first 24 V learning board to the current vehicle controller.
 
 ![V4 controller board, KiCad render](docs/board-top.png)
 
