@@ -30,7 +30,7 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 
 ## What I worked on
 
-- **Power-stage layout.** Arguably the most important part of the board, and is where most things can go wrong. Everything here is about how you lay out the MOSFETS, decoupling capacitors, and route the gate traces to reduce ringing. I only think I mastered the layout by V4. 
+- **Power-stage layout.** Arguably the most important part of the board, and is where most things can go wrong. Everything here is about how you lay out the MOSFETS, decoupling capacitors, and route the gate traces to reduce ringing. Working on this project has taught me that a 4-layer board is pretty much a necessity when you're targeting a board for 10-20A+ phase current.
 - **Component selection.** I chose MOSFETs by prioritizing 1) on-resistance and 2) gate charge beyond the voltage and current ratings. A lower RDS_on can reduce the thermal demands of the board while a smaller date charge can help lower the switching noise produced by turning the MOSFETS on and off.
 - **Mixed-signal partitioning.** I deliberately kept the noisy power switching physically separated from the current-sense, ADC and logic circuitry, and routed current-sense lines as Kelvin pairs.
 - **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds over SPI, among other variables.
