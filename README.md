@@ -1,6 +1,6 @@
 # Three-Phase BLDC Motor Controller
 
-A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It drives the team's vehicle motor from a 52 V bus, running **10 A continuously** and **peaks above 30 A** while accelerating from a standstill.
+A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill.
 
 I designed each revision, from a first 24 V learning board to the current vehicle controller: schematic, component selection, PCB layout, assembly, bring-up and firmware.
 
@@ -10,7 +10,7 @@ I designed each revision, from a first 24 V learning board to the current vehicl
 
 | Test | Result |
 | --- | --- |
-| Vehicle motor, V4 | Ran at **52 V**, **10 A continuous**, with **30 A+ peaks** accelerating from 0 |
+| V4 in the vehicle | Drove the car for **30+ minutes** on a **52 V** battery: **5–10 A continuous**, **30 A+ peaks** accelerating from 0 |
 | V2 prototype | Ran at 44 V and up to 60% duty cycle (after a hardware fix, below) |
 | V1.3, first manufactured board | Ran a 24 V, 5 A-class BLDC motor with my own commutation firmware |
 
@@ -49,7 +49,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle: 100 V DRV8353RS, STM32G431, integrated buck regulator, CAN, Powerpole connectors | **Ran at 44 V** after a fix |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, third current-sense path restored, production outputs (BOM, placement, fab files) | Failed above 30 V (ground return path, below) |
-| V4 (`main`) | Moved to 4 layers: ground plane 0.1 mm under the top layer for tight switching loops, power plane for the DC bus. New 4.8 mΩ MOSFETs, per-phase decoupling, Kelvin-routed shunts | **Ran at 52 V, 10 A continuous, 30 A+ peaks** |
+| V4 (`main`) | Moved to 4 layers: ground plane 0.1 mm under the top layer for tight switching loops, power plane for the DC bus. New 4.8 mΩ MOSFETs, per-phase decoupling, Kelvin-routed shunts | **Drove the vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
 
 ### Mistakes along the way
 
