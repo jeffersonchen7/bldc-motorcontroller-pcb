@@ -48,14 +48,14 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: put MOSFETs in a row, switched phase traces to copper pours, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran an unloaded 24 V motor** |
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle. Switched from the DRV8323RH (hardware-pin configuration) to the 100 V DRV8353RS for SPI configuration and its built-in buck regulator, which now generates the board's 5 V rail. Also swapped to the STM32G431 from the Pico H. | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
-| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Failed above 30 V on the fully loaded car (ground return path, below) |
+| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Ran the motor unloaded at 55 V, but failed above 30 V on the fully loaded car (ground return path, below) |
 | V4 (`main`) | Complete redesign with 4 layers, orthogonal routing, and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
 
 ### Mistakes along the way
 
 **V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize that unused inputs had to be tied to GND instead of being left floating. The DRV threw a fault and the board would never run. I fixed it by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
 
-**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side MOSFETs to detour around them. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
+**V3.5: poor low-side return path.** V3.5 could drive the motor unloaded at 55 V, but couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side MOSFETs to detour around them. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
 
 ## Repository guide
 
