@@ -48,12 +48,14 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: MOSFETs in a row, copper pours, local bulk capacitance, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran a 24 V motor** |
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle: 100 V DRV8353RS, STM32G431, integrated buck regulator, CAN, Powerpole connectors | **Ran at 44 V** after a fix |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
-| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, third current-sense path restored, production outputs (BOM, placement, fab files) | 2-layer refinement |
+| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, third current-sense path restored, production outputs (BOM, placement, fab files) | Failed above 30 V (ground return path, below) |
 | V4 (`main`) | Moved to 4 layers: ground plane 0.1 mm under the top layer for tight switching loops, power plane for the DC bus. New 4.8 mΩ MOSFETs, per-phase decoupling, Kelvin-routed shunts | **Ran at 52 V, 10 A continuous, 30 A+ peaks** |
 
-### The mistake that taught me the most
+### Mistakes along the way
 
-On V2, I left the DRV8353's phase-A current-sense inputs (SPA/SNA) unconnected because firmware wasn't going to use them. They needed a defined voltage, and floating them broke bring-up until I added a jumper wire. Since then I classify every pin on a complex IC during schematic review, even ones the firmware ignores, and check continuity around fine-pitch parts before applying power.
+**V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize unused inputs had to be tied to GND rather than left floating. The DRV threw a fault and the board would never run. I fixed it by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
+
+**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it failed instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane, forcing the high-current return to detour around them. In V4 I fixed this with a 4-layer design that fully separates the power and signal routing from a solid ground plane.
 
 ## Repository guide
 
