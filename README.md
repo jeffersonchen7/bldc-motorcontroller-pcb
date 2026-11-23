@@ -1,6 +1,6 @@
 # Three-Phase BLDC Motor Controller
 
-A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill.
+A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill. Board cost is around 120$ including BOM and fab (I also utilized epoxy filled and capped vias which costed extra).
 
 Over the course of 5 months, I started from a first 24 V learning board to the current vehicle controller.
 
@@ -70,7 +70,7 @@ V4 design files are in [`bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/):
 ## Next steps
 
 - Field-oriented control (FOC) with synchronized current sampling on the STM32G431
-- Integrating this PCB with my custom STM32G431 development board to replace the Nucleo>
+- Integrating this PCB with my custom STM32G431 development board to replace the Nucleo
 
 > [!NOTE]
 > This is an active student engineering project, not a certified product.
