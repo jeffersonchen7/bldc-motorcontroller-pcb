@@ -20,7 +20,7 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 | --- | --- |
 | Board | 4-layer PCB, with a ground plane directly under the top layer and a dedicated power plane |
 | Power stage | Three half-bridges, six 100 V, 4.8 mΩ N-channel MOSFETs (TSM048NH10CR, 5 × 6 mm) |
-| Gate driver | [TI DRV8353RS](https://www.ti.com/product/DRV8353), 100 V, configured over SPI: gate-drive current, dead time, overcurrent protection, amplifier gain |
+| Gate driver | [TI DRV8353RS](https://www.ti.com/product/DRV8353), 100 V, configured over SPI: gate-drive current, dead time, overcurrent protection, amplifier gain (used since V2; V1 used the pin-configured DRV8323RH) |
 | Controller | [STM32G431KB](https://www.st.com/en/microcontrollers-microprocessors/stm32g431kb.html) on a NUCLEO-G431KB |
 | Current sensing | Three low-side shunts with Kelvin (4-wire) connections into the DRV8353's current-sense amplifiers |
 | On-board power | 5 V rail from the DRV8353's integrated high-voltage buck regulator |
@@ -46,7 +46,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`v1.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.1) | First pass turning the block diagram into a KiCad design | Learning exercise |
 | [`v1.21`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.21) | First complete board: DRV8323RH, Raspberry Pi Pico, 24 V. Separated power switching from analog and logic | Complete design, long switching loops |
 | [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: put MOSFETs in a row, switched phase traces to copper pours, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran a unloaded 24 V motor** |
-| [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle: 100 V DRV8353RS, STM32G431, integrated buck regulator, CAN, Powerpole connectors | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
+| [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle. Switched from the DRV8323RH (hardware-pin configuration) to the 100 V DRV8353RS for SPI configuration and its built-in buck regulator, which now generates the board's 5 V rail. Also STM32G431, CAN, Powerpole connectors | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Failed above 30 V on the fully loaded car (ground return path, below) |
 | V4 (`main`) | Complete redesign with 4 layers and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
