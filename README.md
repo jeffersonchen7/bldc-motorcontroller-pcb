@@ -49,7 +49,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle. Switched from the DRV8323RH (hardware-pin configuration) to the 100 V DRV8353RS for SPI configuration and its built-in buck regulator, which now generates the board's 5 V rail. Also swapped to the STM32G431 from the Pico H. | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Failed above 30 V on the fully loaded car (ground return path, below) |
-| V4 (`main`) | Complete redesign with 4 layers and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
+| V4 (`main`) | Complete redesign with 4 layers, orthogonal routing, and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
 
 ### Mistakes along the way
 
