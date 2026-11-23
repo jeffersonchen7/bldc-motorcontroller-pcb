@@ -2,7 +2,7 @@
 
 A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill.
 
-I designed each revision, from a first 24 V learning board to the current vehicle controller: schematic, component selection, PCB layout, assembly, bring-up and firmware.
+I designed each revision, starting from a first 24 V learning board to the current vehicle controller. With the schematic, component selection, PCB layout, assembly, bring-up and firmware.
 
 ![V4 controller board, KiCad render](docs/board-top.png)
 
@@ -10,8 +10,8 @@ I designed each revision, from a first 24 V learning board to the current vehicl
 
 | Test | Result |
 | --- | --- |
-| V4 in the vehicle | Drove the car for **30+ minutes** on a **52 V** battery: **5–10 A continuous**, **30 A+ peaks** accelerating from 0 |
-| V2 prototype | Ran at 44 V and up to 60% duty cycle (after a hardware fix, below) |
+| V4 in the vehicle | Drove the car fully loaded for **30+ minutes** on a **52 V** battery: **5–10 A continuous**, **30 A+ peaks** accelerating from 0 |
+| V2 prototype | Ran at 44 V and up to 60% duty cycle unloaded (after a hardware fix, below) |
 | V1.3, first manufactured board | Ran a 24 V, 5 A-class BLDC motor with my own commutation firmware |
 
 ## At a glance
@@ -45,11 +45,11 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | --- | --- | --- |
 | [`v1.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.1) | First pass turning the block diagram into a KiCad design | Learning exercise |
 | [`v1.21`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.21) | First complete board: DRV8323RH, Raspberry Pi Pico, 24 V. Separated power switching from analog and logic | Complete design, long switching loops |
-| [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: MOSFETs in a row, copper pours, local bulk capacitance, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran a 24 V motor** |
-| [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle: 100 V DRV8353RS, STM32G431, integrated buck regulator, CAN, Powerpole connectors | **Ran at 44 V** after a fix |
+| [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: put MOSFETs in a row, switched phase traces to copper pours, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran a unloaded 24 V motor** |
+| [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle: 100 V DRV8353RS, STM32G431, integrated buck regulator, CAN, Powerpole connectors | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
-| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, third current-sense path restored, production outputs (BOM, placement, fab files) | Failed above 30 V (ground return path, below) |
-| V4 (`main`) | Moved to 4 layers: ground plane 0.1 mm under the top layer for tight switching loops, power plane for the DC bus. New 4.8 mΩ MOSFETs, per-phase decoupling, Kelvin-routed shunts | **Drove the vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
+| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Failed above 30 V on the fully loaded car (ground return path, below) |
+| V4 (`main`) | Complete redesign with 4 layers and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle 30+ min at 52 V, 5–10 A continuous, 30 A+ peaks** |
 
 ### Mistakes along the way
 
