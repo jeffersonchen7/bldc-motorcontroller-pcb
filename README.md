@@ -1,6 +1,6 @@
 # Three-Phase BLDC Motor Controller
 
-A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill. Board cost is around 120$ including BOM and fab (I also utilized epoxy filled and capped vias which costed extra).
+A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM). It has driven the team's vehicle for **over 30 minutes** on a 52 V battery, running **5–10 A continuously** with **peaks above 30 A** while accelerating from a standstill. Board cost is around $120 including BOM and fab (I also utilized epoxy filled and capped vias which cost extra).
 
 Over the course of 5 months, I started from a first 24 V learning board to the current vehicle controller.
 
@@ -30,8 +30,8 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 
 ## What I worked on
 
-- **Power-stage layout.** Arguably the most important part of the board, and is where most things can go wrong. Everything here is about how you lay out the MOSFETS, decoupling capacitors, and route the gate traces to reduce ringing. Working on this project has taught me that a 4-layer design is pretty much a necessity when you're targeting a board for 10-20A+ phase current.
-- **Component selection.** I chose MOSFETs by prioritizing 1) on-resistance and 2) gate charge beyond the voltage and current ratings. A lower RDS_on can reduce the thermal demands of the board while a smaller date charge can help lower the switching noise produced by turning the MOSFETS on and off. I also utilized MOSFETS with powerpak SO-8 packages since I found they had smaller footprints and allowed for cleaner gate trace routing.
+- **Power-stage layout.** Arguably the most important part of the board, and is where most things can go wrong. Everything here is about how you lay out the MOSFETs, decoupling capacitors, and route the gate traces to reduce ringing. Working on this project has taught me that a 4-layer design is pretty much a necessity when you're targeting a board for 10-20A+ phase current.
+- **Component selection.** I chose MOSFETs by prioritizing 1) on-resistance and 2) gate charge beyond the voltage and current ratings. A lower RDS_on can reduce the thermal demands of the board while a smaller gate charge can help lower the switching noise produced by turning the MOSFETs on and off. I also utilized MOSFETs with PowerPAK SO-8 packages since I found they had smaller footprints and allowed for cleaner gate trace routing.
 - **Mixed-signal partitioning.** I deliberately kept the noisy power switching physically separated from the current-sense, ADC and logic circuitry, and routed current-sense lines as Kelvin pairs. For the signal traces I used mostly orthogonal routing.
 - **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds over SPI, among other variables.
 - **Bring-up and test.** Powered each board up in stages: multimeter checks after soldering, then phase switching with no motor, then unloaded motor runs, then finally testing with a fully loaded car.
@@ -45,7 +45,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | --- | --- | --- |
 | [`v1.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.1) | First pass turning the block diagram into a KiCad design | Learning exercise |
 | [`v1.21`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.21) | First complete board: DRV8323RH, Raspberry Pi Pico, 24 V. Separated power switching from analog and logic | Complete design, long switching loops |
-| [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: put MOSFETs in a row, switched phase traces to copper pours, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran a unloaded 24 V motor** |
+| [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: put MOSFETs in a row, switched phase traces to copper pours, three-shunt sensing. Manufactured and assembled by JLCPCB | **Ran an unloaded 24 V motor** |
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle. Switched from the DRV8323RH (hardware-pin configuration) to the 100 V DRV8353RS for SPI configuration and its built-in buck regulator, which now generates the board's 5 V rail. Also STM32G431, CAN, Powerpole connectors | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Failed above 30 V on the fully loaded car (ground return path, below) |
@@ -55,7 +55,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 
 **V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize that unused inputs had to be tied to GND instead of being left floating. The DRV threw a fault and the board would never run. I fixed it by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
 
-**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side mosfets to detour around them. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
+**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side MOSFETs to detour around them. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
 
 ## Repository guide
 
