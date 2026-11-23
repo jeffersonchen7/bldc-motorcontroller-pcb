@@ -55,7 +55,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 
 **V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize that unused inputs had to be tied to GND instead of being left floating. The DRV threw a fault and the board would never run. I fixed it by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
 
-**V3.5: poor low-side return path.** V3.5 could drive the motor unloaded at 55 V, but couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side MOSFETs to detour around them. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
+**V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side MOSFETs to detour around them. This caused ringing and overshoot issues which at high voltages (50V) would jeopardize the board. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
 
 ## Repository guide
 
