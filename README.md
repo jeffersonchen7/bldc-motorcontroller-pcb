@@ -35,7 +35,7 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 - **Mixed-signal partitioning.** I deliberately kept the noisy power switching physically separated from the current-sense, ADC and logic circuitry, and routed current-sense lines as Kelvin pairs.
 - **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds over SPI, among other variables.
 - **Bring-up and test.** Powered each board up in stages: multimeter checks after soldering, then phase switching with no motor, then unloaded motor runs, then finally testing with a fully loaded car.
-- **Firmware.** Wrote Hall-sensor six-step commutation, first for a Raspberry Pi Pico, then for the STM32G431. I chose the STM32 for its motor-control timers and fast ADCs, which leave capabilities for field-oriented control (FOC) later.
+- **Firmware.** Wrote Hall-sensor six-step commutation, first for a Raspberry Pi Pico, then for the STM32G431. I chose the STM32G431 as it's dedicated for motor control and has fast ADCs. Also leaves capabilities for field-oriented control (FOC) later.
 
 ## Design history
 
