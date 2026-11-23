@@ -1,0 +1,12 @@
+# KiCad temporary and per-user files
+*.lck
+*-backups/
+fp-info-cache
+*.kicad_prl
+*.bak
+*.kicad_sch-bak
+_autosave-*
+
+# Exports and tool logs
+*.step
+konnect/
