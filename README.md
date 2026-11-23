@@ -4,8 +4,6 @@ A custom brushless DC motor controller I designed for the University of Toronto 
 
 I designed each revision, from a first 24 V learning board to the current vehicle controller: schematic, component selection, PCB layout, assembly, bring-up and firmware.
 
-![V4 controller board, KiCad render](docs/board-top.png)
-
 ## Results
 
 | Test | Result |
