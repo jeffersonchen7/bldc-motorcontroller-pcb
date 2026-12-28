@@ -23,13 +23,13 @@ V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A
 - **5 V supply:** I used the DRV8353RS's built-in buck converter instead of a separate regulator, with component values selected from TI WEBENCH.
 - **Hand solderablility:** I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly service. That cut the cost per board by **20%** compared to V3.5.
 
-## Mistakes along the way
+## Some mistakes along the way
 
-- **V2, floating inputs:** The DRV threw a fault every time I powered it up, because I left the unused current-sense inputs floating instead of tying them to GND. Fixed with a jumper wire and many hours of rework on a fine-pitch QFN.
-- **V3.5, five dead boards:** It ran fine unloaded at 55 V, then fried at 50 V in the car the night before a small competition. We lost all five boards and had to pull out. My signal traces had cut up the ground plane near the low-side MOSFETs, which most likely caused ringing and overshoot. V4 fixed this with 4 layers and a solid ground plane.
+- **V2, floating inputs:** The DRV threw a fault every time I powered it up because I left unused current-sense inputs (SLA, SHA) floating rather than tying them to GND. I ended up fixing the board with jumper wire and several hours of rework on a fine-pitch QFN.
+- **V3.5, five dead boards:** It ran fine unloaded at 55 V, then fried at 50 V in the car the night before a small competition. We lost all five boards and had to pull out. My signal traces had cut up the ground plane near the low-side MOSFETs, which most likely caused ringing and overshoot. V4 fixed this with 4 layers and unobstructed return paths.
 - **SPI too fast:** The STM32 couldn't talk to the DRV because I was running SPI at 85 MHz, when the DRV only handles about 10. Slowing it to 1.3 MHz fixed it.
 - **Backwards current sensing:** The car kept cutting out from a standstill because my firmware current limit never kicked in. The DRV's current-sense amps are inverting, so my code read the current as negative. Fixed by flipping the sign.
-- **Cooked MOSFETs:** At a 35 A limit, the phase A MOSFETs burned out on a steep ramp, most likely from heat. I lowered the limit to 30 A, and V5 will get thermal vias under the low-side MOSFETs.
+- **Cooked MOSFETs:** At a 35 A limit, the phase A MOSFETs burned out on a steep ramp. I lowered the limit to 30 A, which fixed this problem. I plan to redesign V5 with thermal vias under every MOSFET.
 
 ## Specs
 
