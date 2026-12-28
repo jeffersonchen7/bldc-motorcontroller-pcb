@@ -4,9 +4,12 @@ A custom brushless DC motor controller I designed for the University of Toronto 
 
 My goals when I set out to design this board were to make a robust BLDC motor controller rated for 15A continuous at 60V. Balancing cost considerations and solderability were important as well. This project became a huge learning opportunity, teaching me about power electronics and the STM32 development environment. I went into this project knowing only basic KiCad PCB design skills.
 
-![V4 running in the car](docs/board-in-car.jpg)
+<p align="center">
+  <img src="docs/board-in-car.jpg" width="34%" alt="V4 running in the car">
+  <img src="docs/board-top.png" width="62%" alt="V4 controller board, KiCad render">
+</p>
 
-*V4 (the bottom board) spinning the wheel. The two boards above it handle power distribution.*
+*Left: V4 (the bottom board) spinning the wheel. The two boards above it handle power distribution. Right: KiCad render of V4.*
 
 ## How it went
 
@@ -51,8 +54,6 @@ Going back through my layout and TI's guidelines afterwards, I saw that my signa
 - **Easy to solder:** For V4 I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%**, to around $120.
 
 ## Specs
-
-![V4 controller board, KiCad render](docs/board-top.png)
 
 | | |
 | --- | --- |
