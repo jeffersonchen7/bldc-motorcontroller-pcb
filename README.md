@@ -21,7 +21,7 @@ V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A
 - **MOSFETs:** I picked them for their 100V voltage rating, while balancing low on-resistance (4.8 mΩ) and low gate charge.
 - **Current sensing:** Used 5 mΩ low-side shunts with Kelvin connections. I dropped the amplifier gain from 10 to 5 V/V so it can read up to ±56 A, which covers the 50 A hardware trip. The ADC samples at a fixed point in every PWM cycle.
 - **5 V supply:** I used the DRV8353RS's built-in buck converter instead of a separate regulator, with component values selected from TI WEBENCH.
-- **Hand solderable:** I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%** compared to V3.5.
+- **Hand solderablility:** I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%** compared to V3.5.
 
 ## Mistakes along the way
 
