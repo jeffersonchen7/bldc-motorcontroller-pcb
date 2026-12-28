@@ -14,7 +14,7 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 | --- | --- |
 | V4 in the vehicle | Drove the car fully loaded on a **52 V** battery: **5–10 A continuous**, **30 A+ peaks** accelerating from 0 |
 | V2 prototype | Ran at 44 V and up to 60% duty cycle unloaded (after a hardware fix, below) |
-| V1.3, first manufactured board | Ran a 24 V, 5 DIY BLDC motor I purchased from Amazon |
+| V1.3, first manufactured board | Ran a 24 V, 5 A DIY BLDC motor I purchased from Amazon |
 
 ## At a glance
 
@@ -32,12 +32,12 @@ Over the course of 5 months, I started from a first 24 V learning board to the c
 
 ## What I worked on
 
-- **Power-stage layout.** Arguably the hardest part of the board to get right. A good power-stage layout has to minimize gate and power loops, while having clean return paths for high current. It must also balance thermal considerations. For V4, I borrowed several design decisions from the TI datasheet, including the layout/orientation of the MOSFETS and the decoupling cap placements. I also put via-in-pads for the MOSFETS, which improve thermal performance by sucking down the heat to the inner layers.
+- **Power-stage layout.** Arguably the hardest part of the board to get right. A good power-stage layout has to minimize gate and power loops, while having clean return paths for high current. It must also balance thermal considerations. For V4, I borrowed several design decisions from the TI datasheet, including the layout/orientation of the MOSFETS and the decoupling cap placements. I also put via-in-pads for three of the six MOSFETs, which improve thermal performance by sucking down the heat to the inner layers.
 - **Component selection.** I chose MOSFETs by prioritizing 1) on-resistance and 2) gate charge beyond the voltage and current ratings. A lower RDS_on helped reduce the thermal demands of the board while a smaller gate charge lowered the switching noise produced by turning the MOSFETs on and off. I also utilized MOSFETs with PowerPAK SO-8 packages since I found they had smaller footprints. This allowed for an overall compact power stage and shorter gate traces.
 - **Mixed-signal partitioning.** I deliberately routed the current-sense, ADC, and logic circuitry away from the power stage, and routed current-sense lines as Kelvin pairs. For the signal traces I used mostly orthogonal routing.
 - **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds using SPI, among other variables.
-- **DFM, Bring-up, and test.** I designed this board to follow JLCPCB's manufacturing rules. For V4, I got rid of 0402 resistor and capacitor sizes to allow it to be easily solderable with our own equipment. This helped lower the per-unit cost by **20% ** (V4 vs V3) as we wouldn't need to rely on JLCPCB's in-house assembly service. We had our general members help solder up the board and run multimeter checks.
-- **Firmware.** Wrote Hall-sensor six-step commutation, first for a Raspberry Pi Pico, then for the STM32G431. I upgraded to the STM32G431 as it's dedicated for motor control and doesn't suffer from the slow ADCs that the Pico has. It also leaves capabilities for field-oriented control (FOC) later.
+- **DFM, Bring-up, and test.** I designed this board to follow JLCPCB's manufacturing rules. For V4, I got rid of 0402 resistor and capacitor sizes to allow it to be easily solderable with our own equipment. This helped lower the per-unit cost by **20%** (V4 vs V3.5) as we wouldn't need to rely on JLCPCB's in-house assembly service. We had our general members help solder up the board and run multimeter checks.
+- **Firmware.** Wrote Hall-sensor six-step commutation, first for a Raspberry Pi Pico, then for the STM32G431. I upgraded to the STM32G431 as it's dedicated for motor control and doesn't suffer from the slow ADCs that the Pico has. It also leaves capabilities for field-oriented control (FOC) later. Code is in the [team's firmware repo](https://github.com/UTSM-2025-26-Powertrain-Division/custom-motorcontroller).
 
 ## Design history
 
@@ -48,10 +48,10 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`v1.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.1) | First pass turning the block diagram into a KiCad design | Learning exercise |
 | [`v1.21`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.21) | First complete board: DRV8323RH, Raspberry Pi Pico, 24 V | Complete design, long switching loops |
 | [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage: put the MOSFETs in a row, switched the phase traces to copper pours, and added three-shunt sensing. Manufactured and assembled by JLCPCB | **Tested on an unloaded 24 V DIY BLDC motor** |
-| [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle. Switched from the DRV8323RH (hardware-pin configuration) to the 100 V DRV8353RS for SPI configuration and its built-in buck regulator, which now generates the board's 5 V rail. Also redesigned to the board around the STM32G431 instead of the Pico H. | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
+| [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Ground-up redesign for the vehicle. Switched from the DRV8323RH (hardware-pin configuration) to the 100 V DRV8353RS for SPI configuration and its built-in buck regulator, which now generates the board's 5 V rail. Also redesigned the board around the STM32G431 instead of the Pico H. | **Ran at 44 V** unloaded. Could not drive the fully-loaded car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Ran the motor unloaded at 55 V, but failed above 30 V on the fully loaded car |
-| V4 (`main`) | Complete redesign with 4 layers, orthogonal routing, and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle for over an hour at 52 V, 5–10 A continuous, 30 A+ peaks** |
+| V4 (`main`) | Complete redesign with 4 layers, orthogonal routing, and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle for a few hours at 52 V, 5–10 A continuous, 30 A+ peaks** |
 
 ### Mistakes along the way
 
