@@ -38,7 +38,7 @@ This project has been 5 months long of research, iterating improvements.
 - **Gate-driver configuration.** Set gate-drive current, dead time and MOSFET overcurrent thresholds using SPI, among other variables.
 - **DFM, Bring-up, and test.** I designed this board to follow JLCPCB's manufacturing rules. For V4, I got rid of 0402 resistor and capacitor sizes to allow it to be easily solderable with our own equipment. This helped lower the per-unit cost by **20%** (V4 vs V3.5) as we wouldn't need to rely on JLCPCB's in-house assembly service. We had our general members help solder up the board and run multimeter checks.
 - **Firmware.** Code is in the [team's firmware repo](https://github.com/UTSM-2025-26-Powertrain-Division/custom-motorcontroller).
-- 
+  
 - **Settings I used:**
   - PWM: 20 kHz, in the DRV's 3x PWM mode
   - Gate drive: 100 mA source / 200 mA sink
