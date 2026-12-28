@@ -1,6 +1,6 @@
 # Three-Phase BLDC Motor Controller
 
-A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM) and our upcoming 2027 Shell Eco-Marathon competition in Indianapolis. This board replaces the open source VESC motor controller we utilized earlier. Board cost is around $120 including BOM and fab.
+A custom brushless DC motor controller I designed for the University of Toronto Supermileage Team (UTSM) and our upcoming 2027 Shell Eco-Marathon competition in Indianapolis. This board replaces the open source [VESC motor controller](https://github.com/shamansystems/Cheap-FOCer-2) we utilized earlier. Board cost is around $120 including BOM and fab.
 
 My goals when I set out to design this board were to make a robust BLDC motor controller rated for 15A continuous at 60V. Balancing cost considerations and solderability were important as well. This project became a huge learning opportunity, teaching me about power electronics and the STM32 development environment. I went into this project knowing only basic KiCad PCB design skills.
 
