@@ -59,7 +59,11 @@ Each revision fixed what the previous one taught me. The older branches are kept
 
 **V3.5: poor low-side return path.** V3.5 couldn't drive the car at battery voltages above 30 V, and at 50 V it would fry instantly. I traced this to a poor return path for the low-side MOSFETs: signal traces cut through the ground plane near power-stage, forcing the return path of the low-side MOSFETs to detour around them. This caused ringing and overshoot issues which at high voltages (50V) would jeopardize the board. In V4 I fixed this with a 4-layer design that completely separates the power and signal routing from a solid ground plane.
 
-**Firmware!** Probably the most frustrating part but also the most rewarding to finally get right. 
+**Firmware!** Probably the most frustrating part but also the most rewarding to finally get right.
+
+- **SPI:** Getting the STM32 to talk to the DRV was a huge pain. I had the prescaler at 2, so SPI was running at 85 MHz when the DRV only handles about 10. Changing it to 128 (1.3 MHz) fixed it.
+- 
+- **Backwards current sensing:** When we first tested V4 with a fully loaded car, it would sometimes cut out when accelerating from a standstill. The motor current was spiking past the DRV's 50 A hardware limit, which shut it off. I had set a lower current limit in firmware to prevent exactly this, but it never kicked in. It turns out that the DRV's current-sense amps are inverting, which I missed when reading the datasheet, so my code was reading phase current as negative. Fixed this by flipping the sign. 
 
 ## Repository guide
 
