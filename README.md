@@ -15,14 +15,13 @@ V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A
 
 ## Design choices
 
-- **4 layers:** V3.5's signal traces cut through its ground plane. V4 has a solid ground plane right under the power stage, and the battery rail runs on layer 3. The high-side MOSFETs reach it through via-in-pads, which saves space on the top layer.
-- **MOSFETs:** 100 V parts leave headroom for voltage spikes on a 52 V battery. I picked them for low on-resistance (4.8 mΩ) first, then gate charge.
-- **Power loop:** Each half-bridge has its own 2.2 µF ceramic cap, up from 1 µF on V3.5, plus 440 µF of bulk capacitance. The MOSFET orientation follows TI's layout.
-- **Gate drive:** I started at 50 mA source / 100 mA sink, then doubled it for faster switching and less heat. By calculation, that's about 70 ns turn-on and 35 ns turn-off.
-- **Current sensing:** 5 mΩ low-side shunts with Kelvin connections. I dropped the amplifier gain from 10 to 5 V/V so it can read up to ±56 A, which covers the 50 A hardware trip. The ADC samples at a fixed point in every PWM cycle.
-- **MOSFET overcurrent:** A 0.3 V threshold tripped under load, so I raised it to 0.6 V. The 50 A shunt trip is the main protection.
-- **5 V supply:** I used the DRV8353RS's built-in buck converter instead of a separate regulator, with component values from TI WEBENCH.
-- **Hand solderable:** I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%**.
+- **Power loop:** Each half-bridge has its own dedicated 2.2 µF ceramic cap alongside two 220uF bulk capacitors placed nearby. I designed the power loop to be as short as possible, with wide copper pours and 0.45mm vias stitching the layers together. The via-in-pads used to transfer power to the high-side MOSFETs are also epoxy-filled and capped.
+- **Gate drive:** I routed the gate traces to be as short as possible and avoided dropping them down to other layers. For the current I started at 50 mA source / 100 mA sink, then doubled it for faster switching and less heat. 
+- **4 layers:** An improvement from V3.5, the 4-layer redesign allowed me to cleanly separate the signal traces from the ground plane and improve return paths for the low-side MOSFETs. 2nd inner layer is GND, 3rd inner layer is power, and bottom layer is for signals.
+- **MOSFETs:** I picked them for their 100V voltage rating, while balancing low on-resistance (4.8 mΩ) and low gate charge.
+- **Current sensing:** Used 5 mΩ low-side shunts with Kelvin connections. I dropped the amplifier gain from 10 to 5 V/V so it can read up to ±56 A, which covers the 50 A hardware trip. The ADC samples at a fixed point in every PWM cycle.
+- **5 V supply:** I used the DRV8353RS's built-in buck converter instead of a separate regulator, with component values selected from TI WEBENCH.
+- **Hand solderable:** I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%** compared to V3.5.
 
 ## Mistakes along the way
 
