@@ -11,11 +11,6 @@ My goals when I set out to design this board were to make a robust BLDC motor co
 
 *Left: first time ever bench testing V4 (ignore the messy wires LOL). Right: KiCad render of V4.*
 
-## How it went
-
-The first version only had to spin a 24 V DIY motor I bought off Amazon. When it actually spun, I realized holy shit, I can actually do this!
-
-Then came the car, which was a lot harder. Every version before V4 failed to drive it fully loaded. V4 was the first one that could accelerate the car from 0, and seeing it do laps and even climb ramps made my day. It has now driven the car for **a few hours** at **52 V**, running **5–10 A continuous** with **peaks above 30 A**.
 
 ## Mistakes along the way
 
