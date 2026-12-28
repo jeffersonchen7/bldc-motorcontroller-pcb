@@ -9,7 +9,7 @@ My goals when I set out to design this board were to make a robust BLDC motor co
   <img src="docs/board-top.png" width="62%" alt="V4 controller board, KiCad render">
 </p>
 
-*Left: V4 (the bottom board) spinning the wheel. The two boards above it handle power distribution. Right: KiCad render of V4.*
+*Left: first time ever bench testing V4 (ignore the messy wires LOL). Right: KiCad render of V4.*
 
 ## How it went
 
