@@ -11,42 +11,26 @@ My goals when I set out to design this board were to make a robust BLDC motor co
 
 *Left: first time ever bench testing V4 (ignore the messy wires LOL). Right: KiCad render of V4.*
 
-
-## Mistakes along the way
-
-**V2: the board that wouldn't run.** The DRV8353RS threw a fault every time I powered it up. I was only sensing current on two phases, so I had left the third phase's inputs (SPA/SNA) floating. The datasheet says unused ones have to be tied to GND.
-
-*Fix:* a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
-
-**V3.5: five dead boards.** It ran fine unloaded at 55 V, but failed above 30 V in the car and fried instantly at 50 V. I found this out the night before a small competition in September, and went through all five boards trying to get one working. One smoked, the others just died, and we had to pull out.
-
-Going back through my layout and TI's guidelines afterwards, I saw that my signal traces cut up the ground plane right by the low-side MOSFETs. The return current had to detour around them, which most likely caused ringing and voltage overshoot.
-
-*Fix:* a full redesign on 4 layers, with a solid ground plane under the power stage.
-
-**Firmware: SPI running way too fast.** Getting the STM32 to talk to the DRV was a huge pain. I had left the prescaler at 2, so SPI was running at 85 MHz when the DRV only handles about 10.
-
-*Fix:* changed the prescaler to 128 (1.3 MHz).
-
-**V4: backwards current sensing.** The car would sometimes cut out when accelerating from a standstill, because the current was spiking past the DRV's 50 A hardware limit. I had set a lower limit in firmware to prevent exactly this, but it never kicked in. The current looked wrong in our CAN telemetry, and the datasheet explained why: the DRV's current-sense amps are inverting, so my code was reading driving current as negative.
-
-*Fix:* flipped the sign.
-
-**V4: cooked MOSFETs.** On a steep ramp with the limit raised to 35 A, the phase A MOSFETs burned out after about 15 seconds. Most likely heat, since the low-side ones have no vias to carry it away.
-
-*Fix:* replaced them and lowered the limit to 30 A. V5 will get thermal vias under the low-side ones too.
-
-## What I learned
-
-- **Layout matters as much as the schematic.** V3.5 had nothing wrong on paper. Where the return current flows is what killed it.
-- **Go 4-layer from the start.** I tried to make 2 layers work for too long. At these currents, the solid ground plane is worth it.
-- **Test under full load early.** V3.5 looked fine on the bench. I should have put it in the loaded car weeks before the competition, not the night before.
+V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A continuous** with **peaks above 30 A**.
 
 ## Design choices
 
-- **MOSFETs:** Picked for low on-resistance first, then gate charge. The PowerPAK SO-8 package keeps the power stage compact and the gate traces short.
-- **Layout:** I borrowed the MOSFET orientation and decoupling cap placement from the TI datasheet. The high-side MOSFETs needed a way down to the power plane on layer 3, so I used via-in-pads there to save space on the top layer.
-- **Easy to solder:** For V4 I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%**, to around $120.
+- **4 layers:** V3.5's signal traces cut through its ground plane. V4 has a solid ground plane right under the power stage, and the battery rail runs on layer 3. The high-side MOSFETs reach it through via-in-pads, which saves space on the top layer.
+- **MOSFETs:** 100 V parts leave headroom for voltage spikes on a 52 V battery. I picked them for low on-resistance (4.8 mΩ) first, then gate charge.
+- **Power loop:** Each half-bridge has its own 2.2 µF ceramic cap, up from 1 µF on V3.5, plus 440 µF of bulk capacitance. The MOSFET orientation follows TI's layout.
+- **Gate drive:** I started at 50 mA source / 100 mA sink, then doubled it for faster switching and less heat. By calculation, that's about 70 ns turn-on and 35 ns turn-off.
+- **Current sensing:** 5 mΩ low-side shunts with Kelvin connections. I dropped the amplifier gain from 10 to 5 V/V so it can read up to ±56 A, which covers the 50 A hardware trip. The ADC samples at a fixed point in every PWM cycle.
+- **MOSFET overcurrent:** A 0.3 V threshold tripped under load, so I raised it to 0.6 V. The 50 A shunt trip is the main protection.
+- **5 V supply:** I used the DRV8353RS's built-in buck converter instead of a separate regulator, with component values from TI WEBENCH.
+- **Hand solderable:** I got rid of the 0402 parts so our members could solder it themselves instead of paying for JLCPCB's assembly. That cut the cost per board by **20%**.
+
+## Mistakes along the way
+
+- **V2, floating inputs:** The DRV threw a fault every time I powered it up, because I left the unused current-sense inputs floating instead of tying them to GND. Fixed with a jumper wire and many hours of rework on a fine-pitch QFN.
+- **V3.5, five dead boards:** It ran fine unloaded at 55 V, then fried at 50 V in the car the night before a small competition. We lost all five boards and had to pull out. My signal traces had cut up the ground plane near the low-side MOSFETs, which most likely caused ringing and overshoot. V4 fixed this with 4 layers and a solid ground plane.
+- **SPI too fast:** The STM32 couldn't talk to the DRV because I was running SPI at 85 MHz, when the DRV only handles about 10. Slowing it to 1.3 MHz fixed it.
+- **Backwards current sensing:** The car kept cutting out from a standstill because my firmware current limit never kicked in. The DRV's current-sense amps are inverting, so my code read the current as negative. Fixed by flipping the sign.
+- **Cooked MOSFETs:** At a 35 A limit, the phase A MOSFETs burned out on a steep ramp, most likely from heat. I lowered the limit to 30 A, and V5 will get thermal vias under the low-side MOSFETs.
 
 ## Specs
 
@@ -59,6 +43,7 @@ Going back through my layout and TI's guidelines afterwards, I saw that my signa
 | Current sensing | Three low-side 5 mΩ shunts, Kelvin connected (firmware reads two) |
 | Interfaces | Anderson Powerpole, Hall sensors, throttle, CAN bus (SN65HVD230) |
 | Firmware | Six-step commutation from Hall sensors, in the [team's firmware repo](https://github.com/UTSM-2025-26-Powertrain-Division/custom-motorcontroller) |
+| Tools | KiCad, TI WEBENCH, STM32CubeMX, STM32CubeIDE, C |
 
 **Settings I used:**
 
@@ -77,7 +62,7 @@ The older branches are kept as snapshots.
 | --- | --- | --- |
 | [`v1.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.1) | First KiCad design | Learning exercise |
 | [`v1.21`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.21) | First complete board: DRV8323RH, Raspberry Pi Pico, 24 V | Complete design, long switching loops |
-| [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage, copper pours for the phases. First one I got made | **Spun a 24 V motor** |
+| [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage, copper pours for the phases. First one I got made | **Spun a 24 V DIY motor I bought off Amazon** |
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Redesigned for the car: 100 V DRV8353RS, and the STM32G431 for its faster ADCs | **Ran at 44 V** unloaded, couldn't drive the car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate and power loops, third shunt added | Ran at 55 V unloaded, failed above 30 V in the car |
