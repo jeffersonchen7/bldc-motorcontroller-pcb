@@ -4,9 +4,9 @@ A custom brushless DC motor controller I designed for the University of Toronto 
 
 My goals when I set out to design this board were to make a robust BLDC motor controller rated for 15A continuous at 60V. Balancing cost considerations and solderability were important as well. This project became a huge learning opportunity, teaching me about power electronics and the STM32 development environment. I went into this project knowing only basic KiCad PCB design skills.
 
-Over the course of 5 months, I started from a first 24 V learning board to the current vehicle controller. 
-
 ![V4 controller board, KiCad render](docs/board-top.png)
+
+This project has been 5 months long of research, iterating improvements.
 
 ## Results
 
