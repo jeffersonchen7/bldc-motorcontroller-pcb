@@ -35,7 +35,7 @@ V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A
 
 | | |
 | --- | --- |
-| Board | 4-layer PCB with a ground plane directly under the top layer and a dedicated power plane |
+| Board | 120.5 × 73.9 mm, 4 layers |
 | Power stage | Six 100 V, 4.8 mΩ N-channel MOSFETs (TSM048NH10CR) |
 | Gate driver | [TI DRV8353RS](https://www.ti.com/product/DRV8353), configured over SPI. Its built-in buck also makes the 5 V rail |
 | Controller | [STM32G431KB](https://www.st.com/en/microcontrollers-microprocessors/stm32g431kb.html) on a NUCLEO-G431KB |
