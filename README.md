@@ -9,7 +9,7 @@ My goals when I set out to design this board were to make a robust BLDC motor co
   <img src="docs/board-top.png" width="62%" alt="V4 controller board, KiCad render">
 </p>
 
-*Left: first time ever bench testing V4 (ignore the messy wires LOL). Right: KiCad render of V4.*
+*Left: first time ever bench testing V4 (ignore the messy wires LOL). 
 
 V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A continuous** with **peaks above 30 A**.
 
