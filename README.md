@@ -62,7 +62,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 **Firmware!** Probably the most frustrating part but also the most rewarding to finally get right.
 
 - **SPI:** Getting the STM32 to talk to the DRV was a huge pain. I had the prescaler at 2, so SPI was running at 85 MHz when the DRV only handles about 10. Changing it to 128 (1.3 MHz) fixed it.
-- 
+
 - **Backwards current sensing:** When we first tested V4 with a fully loaded car, it would sometimes cut out when accelerating from a standstill. The motor current was spiking past the DRV's 50 A hardware limit, which shut it off. I had set a lower current limit in firmware to prevent exactly this, but it never kicked in. It turns out that the DRV's current-sense amps are inverting, which I missed when reading the datasheet, so my code was reading phase current as negative. Fixed this by flipping the sign. 
 
 ## Repository guide
