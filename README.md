@@ -20,7 +20,9 @@ Then came the car, which was a lot harder. Every version before V4 failed to dri
 
 *Fix:* a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
 
-**V3.5: five dead boards.** It ran fine unloaded at 55 V, but failed above 30 V in the car and fried instantly at 50 V. One smoked, the others just died. Going back through my layout and TI's guidelines, I saw that my signal traces cut up the ground plane right by the low-side MOSFETs. The return current had to detour around them, which most likely caused ringing and voltage overshoot.
+**V3.5: five dead boards.** It ran fine unloaded at 55 V, but failed above 30 V in the car and fried instantly at 50 V. I found this out the night before a small competition in September, and went through all five boards trying to get one working. One smoked, the others just died, and we had to pull out.
+
+Going back through my layout and TI's guidelines afterwards, I saw that my signal traces cut up the ground plane right by the low-side MOSFETs. The return current had to detour around them, which most likely caused ringing and voltage overshoot.
 
 *Fix:* a full redesign on 4 layers, with a solid ground plane under the power stage.
 
@@ -40,6 +42,7 @@ Then came the car, which was a lot harder. Every version before V4 failed to dri
 
 - **Layout matters as much as the schematic.** V3.5 had nothing wrong on paper. Where the return current flows is what killed it.
 - **Go 4-layer from the start.** I tried to make 2 layers work for too long. At these currents, the solid ground plane is worth it.
+- **Test under full load early.** V3.5 looked fine on the bench. I should have put it in the loaded car weeks before the competition, not the night before.
 
 ## Design choices
 
