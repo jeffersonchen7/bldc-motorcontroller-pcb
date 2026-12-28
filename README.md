@@ -15,7 +15,7 @@ V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A
 
 ## Design choices
 
-- **Power loop:** Each half-bridge has its own dedicated 2.2 µF ceramic cap alongside two 220uF bulk capacitors placed nearby. I designed the power loop to be as short as possible, with wide copper pours and 0.45mm vias stitching the layers together. The via-in-pads used to transfer power to the high-side MOSFETs are also epoxy-filled and capped.
+- **Power loop:** Each half-bridge has its own dedicated 2.2 µF ceramic cap alongside two 220uF bulk capacitors placed on the power rail. I designed the power loop to be as short as possible, with wide copper pours and 0.45mm vias stitching the layers together. The via-in-pads used to transfer power to the high-side MOSFETs are also epoxy-filled and capped.
 - **Gate drive:** I routed the gate traces to be as short as possible and avoided dropping them down to other layers. For the current I started at 50 mA source / 100 mA sink, then doubled it for faster switching and less heat. 
 - **4 layers:** An improvement from V3.5, the 4-layer redesign allowed me to cleanly separate the signal traces from the ground plane and improve return paths for the low-side MOSFETs. 2nd inner layer is GND, 3rd inner layer is power, and bottom layer is for signals.
 - **MOSFETs:** I picked them for their 100V voltage rating, while balancing low on-resistance (4.8 mΩ) and low gate charge.
