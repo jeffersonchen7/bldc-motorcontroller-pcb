@@ -53,7 +53,7 @@ Each revision fixed what the previous one taught me. The older branches are kept
 | [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate-drive and power loops, added third shunt resistor for 3-phase current sensing | Ran the motor unloaded at 55 V, but failed above 30 V on the fully loaded car |
 | V4 (`main`) | Complete redesign with 4 layers, orthogonal routing, and new power stage layout. New 4.8 mΩ MOSFETs. | **Validated by driving the fully loaded vehicle for over an hour at 52 V, 5–10 A continuous, 30 A+ peaks** |
 
-### Mistakes along the way
+### Big mistakes along the way
 
 **V2: floating current-sense inputs.** I left the DRV8353RS's phase-A current-sense inputs (SPA/SNA) unconnected, since I was only using two-shunt current sensing. I didn't realize that unused inputs had to be tied to GND instead of being left floating. The board ended up never running from this as the DRV would always throw a fault. I eventually fixed this by soldering a jumper wire from SNA to GND, which took many hours of rework on the fine-pitch QFN.
 
