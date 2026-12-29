@@ -73,6 +73,6 @@ V4 is in [`bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/): [schematic](b
 
 ## Next steps
 
-- Thermal vias under the low-side MOSFETs
+- Thermal vias under every MOSFET
 - Field-oriented control (FOC)
 - Swapping the Nucleo for my own [STM32G431 board](https://github.com/jeffersonchen7/Custom-STM32G431-Devboard)
