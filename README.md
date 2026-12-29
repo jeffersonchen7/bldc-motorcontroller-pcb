@@ -41,7 +41,7 @@ V4 has driven our fully loaded car for **hours** at **52 V**, running **5–10 A
 | Controller | [STM32G431KB](https://www.st.com/en/microcontrollers-microprocessors/stm32g431kb.html) on a NUCLEO-G431KB |
 | Current sensing | Three low-side 5 mΩ shunts, Kelvin connected (firmware reads two) |
 | Interfaces | Anderson Powerpole, Hall sensors, throttle, CAN bus (SN65HVD230) |
-| Firmware | Six-step commutation from Hall sensors, in the [team's firmware repo](https://github.com/UTSM-2025-26-Powertrain-Division/custom-motorcontroller) |
+| Firmware | Six-step commutation from Hall sensors, current limiting and CAN telemetry, written in C: [`main.c`](firmware/Core/Src/main.c) |
 | Tools | KiCad, TI WEBENCH, STM32CubeMX, STM32CubeIDE, C |
 
 **Settings I used:**
@@ -69,7 +69,7 @@ The older branches are kept as snapshots.
 
 ## Files
 
-V4 is in [`bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/): [schematic](bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_sch), [PCB layout](bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_pcb), and [production files](bldc_motorcontroller_pcb/production/). My early component research is in this [design notebook](https://docs.google.com/document/d/1nN1GXC4I0UlmdQaXO3BpfnlIXtnJEsqQJ77vZ0VsqJ0).
+V4 is in [`bldc_motorcontroller_pcb/`](bldc_motorcontroller_pcb/): [schematic](bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_sch), [PCB layout](bldc_motorcontroller_pcb/v2-bldc-motorcontroller.kicad_pcb), and [production files](bldc_motorcontroller_pcb/production/). The STM32 firmware running in the car is in [`firmware/`](firmware/), and most of it is in [`main.c`](firmware/Core/Src/main.c). My early component research is in this [design notebook](https://docs.google.com/document/d/1nN1GXC4I0UlmdQaXO3BpfnlIXtnJEsqQJ77vZ0VsqJ0).
 
 ## Next steps
 
