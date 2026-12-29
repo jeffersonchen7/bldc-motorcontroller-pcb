@@ -64,7 +64,7 @@ The older branches are kept as snapshots.
 | [`v1.3`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v1.3) | Reworked power stage, copper pours for the phases. First one I got made | **Spun a 24 V DIY motor I bought off Amazon** |
 | [`v2`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2) | Redesigned for the car: 100 V DRV8353RS, and the STM32G431 for its faster ADCs | **Ran at 44 V** unloaded, couldn't drive the car |
 | [`v2.1`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/v2.1) | Schematic and PCB refinements | Intermediate snapshot |
-| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate and power loops, third shunt added | Ran at 55 V unloaded, failed above 30 V in the car |
+| [`V3.5`](https://github.com/jeffersonchen7/bldc-motorcontroller-pcb/tree/V3.5) | Tighter gate and power loops, third shunt added | Ran at 55 V unloaded, failed at 50 V in the car |
 | V4 (`main`) | Complete redesign on 4 layers, new MOSFETs | **Drives the fully loaded car at 52 V** |
 
 ## Files
